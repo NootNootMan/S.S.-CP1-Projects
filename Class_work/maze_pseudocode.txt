@@ -1,0 +1,52 @@
+# SS, Period-1, Maze Pseudocode
+
+GRID SKETCH:
+S.|..|
+|.|.||
+|...||
+|.||||
+|....|
+||||.E
+
+S is start and E is end.
+| is walls . is path
+
+FUNCTION setup_screen
+    # Job: create the screen and the drawing turtle
+    ...
+
+FUNCTION carve_path(grid)
+    # Job: mark a path from the top-left to the bottom-right
+    ...
+
+FUNCTION generate_maze
+    # Job: build the grid, carve the path, then fill in random walls
+    ...
+
+FUNCTION draw_square(pen, x, y, color)
+    # Job: draw one filled square
+    ...
+
+FUNCTION draw_maze(pen, grid)
+    # Job: draw every cell in the grid
+    ...
+
+FUNCTION main
+    # Job: put it all together
+    ...
+
+TRACE OF carve_path:
+Start: row 0, col 0
+Move 1: row 0, col 1
+Move 2: row 1, col 1
+Move 3: row 2, col 1
+Move 4: row 3, col 1
+Move 5: row 4, col 1
+Move 6: row 4, col 2
+Move 7: row 4, col 3
+Move 8: row 4, col 4
+Move 9: row 4, col 5
+Move 10: row 5, col 5
+Move 11: row 5, col 6
+
+
