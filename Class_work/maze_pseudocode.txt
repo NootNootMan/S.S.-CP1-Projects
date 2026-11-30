@@ -12,8 +12,7 @@ S is start and E is end.
 | is walls . is path
 
 FUNCTION setup_screen
-    # Job: create the screen and the drawing turtle
-    ...
+    Import the turtle and make a turtle called a wall that is black.
 
 FUNCTION carve_path(grid)
     # Job: mark a path from the top-left to the bottom-right
