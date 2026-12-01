@@ -2,7 +2,6 @@
 
 GRID SKETCH:
 S.|..|
-
 |.|.||
 |...||
 |.||||
@@ -13,13 +12,11 @@ S is start and E is end.
 | is walls . is path
 
 FUNCTION setup_screen
-    # Job: set up the screen and create the drawing turtle
     Import the turtle and make a turtle called wall that is black.
     Import random too.
     RETURN wall
 
 FUNCTION carve_path(grid)
-    # Job: mark a guaranteed path from the top-left to the bottom-right
     Start at (0, 0) which is marked S.
     Loop until it gets to (5, 5).
     Every time, randomly pick to move Right or Down, while staying inside the maze edges.
@@ -27,7 +24,6 @@ FUNCTION carve_path(grid)
     Mark the final spot (5, 5) as E.
 
 FUNCTION generate_maze
-    # Job: build the grid, carve the path, then fill in random walls
     Create an empty 6x6 grid.
     Call carve_path(grid).
     FOR each row from 0 to 5:
@@ -37,14 +33,12 @@ FUNCTION generate_maze
     RETURN grid
 
 FUNCTION draw_square(pen, x, y, color)
-    # Job: draw one filled square
     Move turtle to x, y.
     Set fill color to the passed-in color and start filling the square.
     Draw a square.
     End the fill.
 
 FUNCTION draw_maze(pen, grid)
-    # Job: draw every cell in the grid
     FOR each row from 0 to 5:
         FOR each col from 0 to 5:
             IF cell is | then draw a black square.
@@ -52,7 +46,6 @@ FUNCTION draw_maze(pen, grid)
             IF cell is E then draw a red square.
 
 FUNCTION main
-    # Job: put all the functions together to run the program
     Set wall = setup_screen() to get the drawing turtle ready.
     Set maze = generate_maze() to build the 6x6 grid data.
     Call draw_maze(wall, maze) for the turtle to draw on the screen.
