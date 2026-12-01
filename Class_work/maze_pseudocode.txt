@@ -71,4 +71,4 @@ Move 9: row 5, col 4
 Move 10: row 5, col 5
 
 REFLECTION:
-Tracing the curved_path showed me that a 6x6 maze has index of 0 to 5 which I didn't know, so my first attempt I wroite col 6 which is not right. lol
+Tracing the curved_path showed me that a 6x6 maze has index of 0 to 5 which I didn't know, so my first attempt I wrote col 6 which is not right. lol
