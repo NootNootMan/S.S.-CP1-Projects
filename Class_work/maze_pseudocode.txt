@@ -23,6 +23,8 @@ FUNCTION carve_path(grid)
  Marks the final spot (5, 5) as E.
 
 FUNCTION generate_maze
+    Create an empty 6x6 grid
+    Call carve_path(grid)
     FOR each row and col from 0 to 5:
     IF grid[row][col] is empty then,
     Randomly set it to wall or path.
