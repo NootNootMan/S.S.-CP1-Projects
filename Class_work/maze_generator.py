@@ -27,7 +27,6 @@ def setup_screen():
 setup_screen()
 
 
-
 while True:
 
     move = input("Wasd to move!")
