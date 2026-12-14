@@ -1,5 +1,7 @@
 import random
 print("You got taken by granny and now you have escape.")
+print("You can escape through the main door or the car but you will need some specific items!")
+print("Go to different rooms and search for items to help you on the journey. GOOD LUCK!")
 
 def setupGame(rooms):
     randomItems = ["Bandage", "Medkit", "Energy Drink", "Blow Dart","Gun Part", "Meat", "Car Battery", "Spark Plug", "Keycard"]
@@ -245,7 +247,7 @@ while playerHealth > 0 and gameWon == False:
     print("Inventory:", inventory)
 
 
-    choice = input("Choose: Explore Room, Drop Item, or Use Item: ").lower()
+    choice = input("Choose: Explore Room(1), Drop Item(2), or Use Item(3): ").lower()
 
 
     if choice == "drop item":
