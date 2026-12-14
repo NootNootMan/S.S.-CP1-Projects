@@ -1,5 +1,5 @@
-import random
-print("You got taken by granny and now you have escape.")
+import random #Rn can't search in the garage. There could be a run where you can't win because the car parts don't spawn, and beating Tim doesn't drop anything. 
+print("You got taken by granny, and now you have to escape.")
 print("You can escape through the main door or the car but you will need some specific items!")
 print("Go to different rooms and search for items to help you on the journey. GOOD LUCK!")
 
