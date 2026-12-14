@@ -161,7 +161,7 @@ def useItem(inventory, playerHealth, speedBoost, itemWeights, playerSpeed):
 
 
 def bossFight(bossName, bossHealth, bossDamage, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage):
-    print("\n--- BOSS FIGHT:", bossName, "---")
+    print("\n BOSS FIGHT:", bossName, )
    
     while bossHealth > 0 and playerHealth > 0:
         print("Your Health:", playerHealth, "|", bossName, "Health:", bossHealth)
@@ -193,7 +193,7 @@ def bossFight(bossName, bossHealth, bossDamage, playerHealth, playerDamage, inve
 
 playerHealth = 100
 playerSpeed = 10
-playerDamage = 15
+playerDamage = random.randint(12,16)
 speedBoost = 0
 
 
@@ -206,7 +206,7 @@ itemWeights = {
 
 grannyHealth = 100
 grannySpeed = 8
-grannyDamage = 25
+grannyDamage = random.randint(23, 26)
 grannyChance = 15
 encounters = 0
 stunTurns = 0
@@ -250,13 +250,13 @@ while playerHealth > 0 and gameWon == False:
     choice = input("Choose: Explore Room(1), Drop Item(2), or Use Item(3): ").lower()
 
 
-    if choice == "drop item":
+    if choice == "2":
         rooms, inventory, playerSpeed, grannyChance, playerHealth, encounters, stunTurns = dropItem(currentRoom, rooms, inventory, itemWeights, speedBoost, playerSpeed, grannyChance, playerHealth, grannySpeed, grannyDamage, encounters, stunTurns)
        
-    elif choice == "use item":
+    elif choice == "3":
         inventory, playerHealth, speedBoost, playerSpeed = useItem(inventory, playerHealth, speedBoost, itemWeights, playerSpeed)
        
-    elif choice == "explore room":
+    elif choice == "1":
         if currentFloor == "Middle":
             if currentRoom == "Starter Bedroom":
                 move = input("Choose: Search, Bathroom, or Granny Bedroom: ").lower()
@@ -448,7 +448,6 @@ while playerHealth > 0 and gameWon == False:
 
 if playerHealth <= 0:
     print("GAME OVER! GG")
-
 
 
 
