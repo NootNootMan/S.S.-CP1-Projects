@@ -2,10 +2,7 @@ import random
 print("You got taken by granny and now you have escape.")
 
 def setupGame(rooms):
-    randomItems = [
-        "Bandage", "Medkit", "Energy Drink", "Blow Dart",
-        "Gun Part", "Meat", "Car Battery", "Spark Plug", "Keycard"
-    ]
+    randomItems = ["Bandage", "Medkit", "Energy Drink", "Blow Dart","Gun Part", "Meat", "Car Battery", "Spark Plug", "Keycard"]
     for room in rooms:
         targetCount = random.randint(1, 3)
         while len(rooms[room]) < targetCount:
@@ -70,7 +67,7 @@ def checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, granny
     if roll <= chance:
         encounters += 1
         grannyChance = 15
-        print("\nGRANNY FOUND YOU!")
+        print("GRANNY FOUND YOU!")
        
         if encounters == 10:
             rooms[currentRoom].append("Ritual Book")
@@ -155,7 +152,7 @@ def useItem(inventory, playerHealth, speedBoost, itemWeights, playerSpeed):
         print("Drank Energy Drink! +3 Speed.")
        
     else:
-        print("You can't use that.")
+        print("You can't use that lol.")
        
     playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
     return inventory, playerHealth, speedBoost, playerSpeed
