@@ -47,15 +47,18 @@ def searchRoom(currentRoom, rooms, inventory, gunParts, vaseBroken, itemWeights,
     print("Items in room:", itemsHere)
    
     for item in list(itemsHere):
-        if item == "Vase Key" and vaseBroken == False:
-            print("Shoot the vase too!")
-        elif len(inventory) < 3:
-            inventory.append(item)
-            rooms[currentRoom].remove(item)
-            print("Picked up:", item)
-            if item == "Gun Part":
-                gunParts += 1
-            playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
+      if item == "Vase Key" and vaseBroken == False:
+         print("Shoot the vase too!")
+     elif item == "Gun Part":
+         rooms[currentRoom].remove(item)
+         gunParts += 1
+         print("Picked up Gun Part! Total:", gunParts, "/ 3")
+     elif len(inventory) < 3:
+         inventory.append(item)
+         rooms[currentRoom].remove(item)
+         print("Picked up:", item)
+         playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
+
         else:
             print("Your bag is full!")
            
@@ -480,9 +483,5 @@ while playerHealth > 0 and gameWon == False:
 
 if playerHealth <= 0:
     print("GAME OVER! GG")
-
-playAgain = input("\nDo you want to play again? (yes/no): ").lower()
-    if playAgain != "yes":
-        print("Thanks for playing!")
-        break
+    break
 
