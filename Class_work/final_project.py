@@ -1,16 +1,24 @@
-import random #Rn can't search in the garage. There could be a run where you can't win because the car parts don't spawn, and beating Tim doesn't drop anything. 
+import random 
 print("You got taken by granny, and now you have to escape.")
 print("You can escape through the main door or the car but you will need some specific items!")
 print("Go to different rooms and search for items to help you on the journey. GOOD LUCK!")
 
 def setupGame(rooms):
-    randomItems = ["Bandage", "Medkit", "Energy Drink", "Blow Dart","Gun Part", "Meat", "Car Battery", "Spark Plug", "Keycard"]
+    requiredItems = ["Car Battery", "Spark Plug", "Keycard", "Gun Part", "Gun Part", "Gun Part"]
+    roomNames = list(rooms.keys())
+    
+    for item in requiredItems:
+        chosenRoom = random.choice(roomNames)
+        rooms[chosenRoom].append(item)
+        
+    randomItems = ["Bandage", "Medkit", "Energy Drink", "Blow Dart", "Meat"]
     for room in rooms:
-        targetCount = random.randint(1, 3)
+        targetCount = random.randint(2, 4)
         while len(rooms[room]) < targetCount:
             newItem = random.choice(randomItems)
             rooms[room].append(newItem)
     return rooms
+
 
 
 def updateSpeed(inventory, itemWeights, speedBoost):
@@ -182,12 +190,15 @@ def bossFight(bossName, bossHealth, bossDamage, playerHealth, playerDamage, inve
         print("You beat", bossName + "!")
         if bossName == "Granny":
             rooms["Attic"].append("Master Key")
-            stunTurns = 5
+            stunTurns = 3
             grannySpeed += 2
             grannyDamage += 10
             print("Granny dropped the Master Key in the Attic!")
-           
-    return playerHealth, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage
+        elif bossName == "Tim":
+            rooms["Spider Room"].append("Medkit")
+            rooms["Spider Room"].append("Energy Drink")
+            print("Tim dropped a Medkit and an Energy Drink! He hid it in his pocket :> Search the room to grab them.")
+
 
 
 
@@ -369,9 +380,11 @@ while playerHealth > 0 and gameWon == False:
                     rooms, playerHealth, grannyChance, encounters, stunTurns = checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, grannySpeed, grannyDamage, grannyChance, encounters, stunTurns)
 
 
-            elif currentRoom == "Garage":
-                move = input("Choose: Build Shotgun, Fix Car, or Kitchen: ").lower()
-                if move == "build shotgun":
+                       elif currentRoom == "Garage":
+                move = input("Choose: Search, Build Shotgun, Fix Car, or Kitchen: ").lower()
+                if move == "search":
+                    rooms, inventory, gunParts, playerSpeed = searchRoom(currentRoom, rooms, inventory, gunParts, vaseBroken, itemWeights, speedBoost, playerSpeed)
+                elif move == "build shotgun":
                     if gunParts >= 3 and len(inventory) < 3:
                         gunParts = 0
                         inventory.append("Shotgun")
