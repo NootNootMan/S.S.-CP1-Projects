@@ -200,7 +200,8 @@ def bossFight(bossName, bossHealth, bossDamage, playerHealth, playerDamage, inve
             speedBoost += 2
             playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
             print("Turning to spiderman. Buffed.")
-    return playerHealth, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage
+    return playerHealth, playerDamage, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage
+
 
 
 
@@ -417,9 +418,10 @@ while playerHealth > 0 and gameWon == False:
                     if "Meat" in inventory:
                         inventory.remove("Meat")
                         playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
-                        playerHealth, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight("Tim", 60, 15, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage)
+                        playerHealth, playerDamage, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight("Tim", 60, 15, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage)
                     else:
                         print("You need Meat to lure Tim out!")
+
                 elif move == "workshop":
                     currentRoom = "Workshop"
                     rooms, playerHealth, grannyChance, encounters, stunTurns = checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, grannySpeed, grannyDamage, grannyChance, encounters, stunTurns)
@@ -445,11 +447,10 @@ while playerHealth > 0 and gameWon == False:
                 move = input("Choose: Fight Granny, Search, Workshop, or Granny Bedroom: ").lower()
                 if move == "fight granny":
                     if "Essence Smell" in inventory:
-                        playerHealth, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight(
-                            "Granny", grannyHealth, grannyDamage, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage
-                        )
+                        playerHealth, playerDamage, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight("Granny", grannyHealth, grannyDamage, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage)
                     else:
                         print("You need Essence Smell!")
+
                 elif move == "search":
                     rooms, inventory, gunParts, playerSpeed = searchRoom(currentRoom, rooms, inventory, gunParts, vaseBroken, itemWeights, speedBoost, playerSpeed)
                 elif move == "workshop":
