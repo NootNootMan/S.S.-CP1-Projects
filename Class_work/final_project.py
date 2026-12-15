@@ -3,6 +3,7 @@ print("You got taken by granny, and now you have to escape.")
 print("You can escape through the main door or the car but you will need some specific items!")
 print("Go to different rooms and search for items to help you on the journey. GOOD LUCK!")
 
+
 def setupGame(rooms):
     requiredItems = ["Car Battery", "Spark Plug", "Keycard", "Gun Part", "Gun Part", "Gun Part"]
     roomNames = list(rooms.keys())
@@ -226,6 +227,8 @@ grannyChance = 15
 encounters = 0
 stunTurns = 0
 
+timDefeated = False
+grannyDefeated = False
 
 currentFloor = "Middle"
 currentRoom = "Starter Bedroom"
@@ -365,6 +368,7 @@ while playerHealth > 0 and gameWon == False:
                     if doorLocks == 2:
                         print("Door Ending Win!")
                         gameWon = True
+                        break
 
 
             elif currentRoom == "Kitchen":
@@ -406,6 +410,7 @@ while playerHealth > 0 and gameWon == False:
                     if carParts == 5:
                         print("Car Ending Win!")
                         gameWon = True
+                        break
                 elif move == "kitchen":
                     currentRoom = "Kitchen"
                     rooms, playerHealth, grannyChance, encounters, stunTurns = checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, grannySpeed, grannyDamage, grannyChance, encounters, stunTurns)
@@ -415,12 +420,17 @@ while playerHealth > 0 and gameWon == False:
             if currentRoom == "Spider Room":
                 move = input("Choose: Fight Tim, Workshop, or Bathroom: ").lower()
                 if move == "fight tim":
-                    if "Meat" in inventory:
+                    if timDefeated:
+                        print("You already defeated Tim! You ain't getting max buffed.")
+                    elif "Meat" in inventory:
                         inventory.remove("Meat")
                         playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
                         playerHealth, playerDamage, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight("Tim", 60, 15, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage)
+                        if playerHealth > 0:
+                            timDefeated = True
                     else:
                         print("You need Meat to lure Tim out!")
+
 
                 elif move == "workshop":
                     currentRoom = "Workshop"
@@ -446,10 +456,16 @@ while playerHealth > 0 and gameWon == False:
             elif currentRoom == "Attic":
                 move = input("Choose: Fight Granny, Search, Workshop, or Granny Bedroom: ").lower()
                 if move == "fight granny":
-                    if "Essence Smell" in inventory:
+                    if grannyDefeated:
+                        print("You already defeated Granny! You tryna ultra buff granny?!")
+                    elif "Essence Smell" in inventory:
+                        inventory.remove("Essence Smell") 
                         playerHealth, playerDamage, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage = bossFight("Granny", grannyHealth, grannyDamage, playerHealth, playerDamage, inventory, speedBoost, itemWeights, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage)
+                        if playerHealth > 0:
+                            grannyDefeated = True
                     else:
                         print("You need Essence Smell!")
+
 
                 elif move == "search":
                     rooms, inventory, gunParts, playerSpeed = searchRoom(currentRoom, rooms, inventory, gunParts, vaseBroken, itemWeights, speedBoost, playerSpeed)
@@ -465,5 +481,8 @@ while playerHealth > 0 and gameWon == False:
 if playerHealth <= 0:
     print("GAME OVER! GG")
 
-
+playAgain = input("\nDo you want to play again? (yes/no): ").lower()
+    if playAgain != "yes":
+        print("Thanks for playing!")
+        break
 
