@@ -195,9 +195,12 @@ def bossFight(bossName, bossHealth, bossDamage, playerHealth, playerDamage, inve
             grannyDamage += 10
             print("Granny dropped the Master Key in the Attic!")
         elif bossName == "Tim":
-            rooms["Spider Room"].append("Medkit")
-            rooms["Spider Room"].append("Energy Drink")
-            print("Tim dropped a Medkit and an Energy Drink! He hid it in his pocket :> Search the room to grab them.")
+            playerHealth += 30
+            playerDamage += 10
+            speedBoost += 2
+            playerSpeed = updateSpeed(inventory, itemWeights, speedBoost)
+            print("Turning to spiderman. Buffed.")
+    return playerHealth, inventory, speedBoost, playerSpeed, rooms, stunTurns, grannySpeed, grannyDamage
 
 
 
@@ -279,7 +282,6 @@ while playerHealth > 0 and gameWon == False:
                 elif move == "granny bedroom":
                     currentRoom = "Granny Bedroom"
                     rooms, playerHealth, grannyChance, encounters, stunTurns = checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, grannySpeed, grannyDamage, grannyChance, encounters, stunTurns)
-
 
             elif currentRoom == "Bathroom":
                 move = input("Choose: Search, Starter Bedroom, Living Room, or Top Floor: ").lower()
@@ -380,7 +382,7 @@ while playerHealth > 0 and gameWon == False:
                     rooms, playerHealth, grannyChance, encounters, stunTurns = checkGranny(currentRoom, rooms, inventory, playerHealth, playerSpeed, grannySpeed, grannyDamage, grannyChance, encounters, stunTurns)
 
 
-                       elif currentRoom == "Garage":
+            elif currentRoom == "Garage":
                 move = input("Choose: Search, Build Shotgun, Fix Car, or Kitchen: ").lower()
                 if move == "search":
                     rooms, inventory, gunParts, playerSpeed = searchRoom(currentRoom, rooms, inventory, gunParts, vaseBroken, itemWeights, speedBoost, playerSpeed)
